@@ -1,0 +1,17 @@
+name: flutter_animation_demo
+description: A polished Flutter animation showcase app for presentation.
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  device_preview: ^1.2.0
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true

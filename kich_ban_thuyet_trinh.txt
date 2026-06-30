@@ -1,0 +1,70 @@
+KỊCH BẢN THUYẾT TRÌNH & DEMO CHI TIẾT: "ANIMATION IN FLUTTER"
+Môn học: PRM393 - Mobile Programming
+--------------------------------------------------------------------------------
+
+BƯỚC 1: MỞ ỨNG DỤNG (HOME SCREEN)
+- Thao tác: Di chuột (hover) qua các thẻ để thấy hiệu ứng phóng to và viền phát sáng.
+- Lời nói gợi ý:
+  "Chào thầy/cô và các bạn. Đây là ứng dụng demo trực quan cho bài thuyết trình Animation in Flutter.
+  Đầu tiên, về mặt thư viện: Ứng dụng này sử dụng thư viện device_preview bọc ở hàm main(). Thư viện này cho phép chúng ta giả lập giao diện tức thời trên nhiều thiết bị như iPhone, iPad, Android ngay trên trình duyệt web, rất tiện lợi cho phát triển.
+  Khi các bạn thấy tôi di chuột qua các thẻ Card, giao diện tự động phóng to nhẹ và đổi màu viền. Dưới code, thẻ DemoCard là một StatefulWidget lắng nghe sự kiện từ MouseRegion và GestureDetector. Trạng thái hover kích hoạt thay đổi state, lập tức hai widget hoạt ảnh ngầm định là AnimatedScale và AnimatedContainer tự động nội suy (interpolate) các giá trị tỉ lệ từ 1.00 lên 1.04 và đổi màu viền mượt mà."
+- Thời lượng: 45 - 60 giây.
+
+--------------------------------------------------------------------------------
+
+BƯỚC 2: MỞ MỤC 1 (ANIMATED CONTAINER DEMO)
+- Thao tác: Nhấp chọn thẻ đầu tiên. Nhấn nút "Animate Container" nhiều lần để khối hộp biến hình và di chuyển.
+- Lời nói gợi ý:
+  "Chúng ta đến với demo đầu tiên: Implicit Animation (Hoạt ảnh ngầm định).
+  Khi tôi nhấn nút, khối hình hộp thay đổi kích thước, bo góc, màu sắc và tự động di chuyển giữa các vị trí Trái - Giữa - Phải.
+  Cơ chế vận hành: Flutter quản lý toàn bộ quá trình này tự động. Khi biến _currentStateIndex thay đổi làm thay đổi các thuộc tính truyền vào AnimatedContainer và AnimatedAlign, Flutter Engine sẽ tự động tạo ra một bộ nội suy toán học gọi là Tween cho từng thuộc tính (như màu sắc, tọa độ). Engine sẽ tính toán giá trị trung gian giữa điểm đầu và điểm cuối dựa trên Curve (đường cong gia tốc) và vẽ lại màn hình liên tục ở tần số quét cao (60Hz/120Hz) trong thời gian 800ms mà lập trình viên không cần viết bất kỳ dòng code toán học nào."
+- Thời lượng: 60 giây.
+
+--------------------------------------------------------------------------------
+
+BƯỚC 3: MỞ MỤC 2 (ANIMATED OPACITY DEMO)
+- Thao tác: Bấm nút Back quay lại Home. Chọn mục thứ hai. Nhấn nút "Show / Hide" để xem thông báo ẩn hiện mượt mà.
+- Lời nói gợi ý:
+  "Demo thứ hai là AnimatedOpacity, minh họa cho hiệu ứng Fade in / Fade out.
+  Khi nhấn nút, hộp thông báo sẽ mờ dần rồi biến mất hoặc hiện dần lên.
+  Cách hoạt động: Khi biến _isVisible thay đổi giữa true và false, thuộc tính opacity được gán giá trị 1.0 hoặc 0.0. Widget AnimatedOpacity sẽ kích hoạt một tiến trình hoạt ảnh ngầm định kéo dài 700ms. Về mặt dựng hình (Rendering), khi opacity bằng 0, Flutter không loại bỏ widget khỏi Widget Tree (để tránh chi phí rebuild tốn kém), mà nó bảo bộ phận Paint Layer điều chỉnh kênh Alpha về 0, giúp tối ưu hóa GPU hiệu quả."
+- Thời lượng: 30 - 45 giây.
+
+--------------------------------------------------------------------------------
+
+BƯỚC 4: MỞ MỤC 3 (EXPLICIT ANIMATION DEMO)
+- Thao tác: Bấm nút Back quay lại Home. Chọn mục thứ ba. Bấm lần lượt: Start (quay chậm rồi dừng), Repeat (quay và co giãn liên tục), Stop, Reverse.
+- Lời nói gợi ý:
+  "Đây là phần quan trọng nhất: Explicit Animation (Hoạt ảnh tường minh), nơi chúng ta tự kiểm soát vòng đời của hoạt ảnh.
+  Cách khởi tạo và Vận hành: Màn hình này sử dụng mixin SingleTickerProviderStateMixin để cung cấp một Ticker. Ticker này sẽ gửi tín hiệu 'tích tắc' đồng bộ chính xác với tần số quét của màn hình điện thoại.
+  Chúng tôi khởi tạo một AnimationController với thời gian 3 giây. Khi nhấn Start, hàm _controller.forward() được gọi -> tăng giá trị controller từ 0.0 đến 1.0. Một đối tượng Tween<double>(begin: 0.85, end: 1.15) được dùng để ánh xạ giá trị này sang tỉ lệ thu phóng (Scale).
+  Để xoay và phóng to logo Flutter, chúng tôi bọc nó trong RotationTransition và ScaleTransition. Đây là các AnimatedWidget tự động lắng nghe Controller để vẽ lại giao diện cục bộ mà không cần gọi setState(). Cuối cùng, hàm dispose() bắt buộc phải được gọi khi thoát màn hình để hủy Ticker, tránh rò rỉ bộ nhớ (Memory Leak)."
+- Thời lượng: 90 - 120 giây.
+
+--------------------------------------------------------------------------------
+
+BƯỚC 5: MỞ MỤC 4 (HERO ANIMATION DEMO)
+- Thao tác: Bấm nút Back quay lại Home. Chọn mục thứ tư. Bấm vào một trong các tấm card màu gradient để chuyển trang chi tiết, rồi bấm nút Back ở góc trên cùng.
+- Lời nói gợi ý:
+  "Demo thứ tư minh họa Hero Animation (Chuyển cảnh chia sẻ phần tử - Shared Element Transition).
+  Khi tôi click vào một thẻ gradient ở màn hình danh sách, thẻ đó tự động 'bay' và phóng to mượt mà để biến thành ảnh bìa lớn ở trang chi tiết. Khi ấn Back, nó lại bay thu nhỏ về chỗ cũ.
+  Cơ chế hoạt động: Hai widget ở hai màn hình khác nhau được bọc trong widget Hero và có chung một thuộc tính tag định danh độc nhất. Khi thực hiện chuyển trang bằng Navigator, Flutter Router phát hiện hai tag trùng nhau. Nó sẽ tạo ra một lớp phủ tạm thời (Overlay Layer), tính toán kích thước (Rect) và vị trí của phần tử ở cả hai trang, sau đó thực hiện một hoạt ảnh di chuyển + thay đổi kích thước từ tọa độ điểm đầu sang điểm cuối trên Overlay Layer đó."
+- Thời lượng: 60 - 90 giây.
+
+--------------------------------------------------------------------------------
+
+BƯỚC 6: MỞ MỤC 5 (COMBINED ANIMATION DEMO)
+- Thao tác: Bấm nút Back quay lại Home. Chọn mục thứ năm. Nhấn nút "Play Sequence" để xem toàn bộ chuỗi hoạt ảnh diễn ra đồng thời.
+- Lời nói gợi ý:
+  "Cuối cùng là Combined Animation (Hoạt ảnh kết hợp).
+  Khi tôi nhấn Play Sequence, chiếc hộp logo Flutter ở giữa màn hình đồng thời thực hiện nhiều hoạt ảnh phức tạp: vừa phóng to (scale), vừa xoay vòng (rotate), vừa đổi màu sắc (color), mờ dần (opacity) và di chuyển vị trí.
+  Cách tạo và vận hành: Chúng tôi đồng bộ hóa nhiều thuộc tính chuyển động bằng cách cho các widget hoạt ảnh ngầm định phản hồi cùng một lúc khi state cập nhật, hoặc map các chuyển động khác nhau vào chung một AnimationController. Điều này cho thấy tính linh hoạt của Flutter khi có thể lồng ghép nhiều lớp hiệu ứng với nhau một cách tuần tự để tạo nên trải nghiệm người dùng cao cấp nhất."
+- Thời lượng: 45 - 60 giây.
+
+--------------------------------------------------------------------------------
+
+BƯỚC 7: TỔNG KẾT
+- Thao tác: Quay trở về Home Screen.
+- Lời nói gợi ý:
+  "Tóm lại, qua ứng dụng demo thực tế chạy mượt mà trên môi trường Web và Máy ảo Android này, chúng ta có thể thấy Flutter cung cấp bộ công cụ Animation cực kỳ mạnh mẽ: từ những hiệu ứng đơn giản tự động (Implicit) đến các hiệu ứng nâng cao điều khiển chuyên sâu (Explicit) có hiệu năng tối ưu phần cứng cao."
+- Thời lượng: 20 - 30 giây.
